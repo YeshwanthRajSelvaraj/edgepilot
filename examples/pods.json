@@ -1,0 +1,198 @@
+{
+  "apiVersion": "v1",
+  "kind": "PodList",
+  "items": [
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout",
+        "annotations": {
+          "edgepilot.dev/max-ms": "12"
+        }
+      },
+      "spec": {
+        "priority": 3,
+        "containers": [
+          {
+            "name": "checkout",
+            "image": "example/checkout",
+            "resources": {
+              "requests": {
+                "cpu": "750m",
+                "memory": "512Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "sensor",
+        "annotations": {
+          "edgepilot.dev/max-ms": "15"
+        }
+      },
+      "spec": {
+        "priority": 3,
+        "containers": [
+          {
+            "name": "sensor",
+            "image": "example/sensor",
+            "resources": {
+              "requests": {
+                "cpu": "500m",
+                "memory": "512Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "ranking",
+        "annotations": {
+          "edgepilot.dev/max-ms": "32"
+        }
+      },
+      "spec": {
+        "priority": 2,
+        "containers": [
+          {
+            "name": "ranking",
+            "image": "example/ranking",
+            "resources": {
+              "requests": {
+                "cpu": "1000m",
+                "memory": "2048Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "gateway",
+        "annotations": {
+          "edgepilot.dev/max-ms": "35"
+        }
+      },
+      "spec": {
+        "priority": 2,
+        "containers": [
+          {
+            "name": "gateway",
+            "image": "example/gateway",
+            "resources": {
+              "requests": {
+                "cpu": "750m",
+                "memory": "1024Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "worker",
+        "annotations": {
+          "edgepilot.dev/max-ms": "90"
+        }
+      },
+      "spec": {
+        "priority": 1,
+        "containers": [
+          {
+            "name": "worker",
+            "image": "example/worker",
+            "resources": {
+              "requests": {
+                "cpu": "1000m",
+                "memory": "1024Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "thumbnail",
+        "annotations": {
+          "edgepilot.dev/max-ms": "105"
+        }
+      },
+      "spec": {
+        "priority": 1,
+        "containers": [
+          {
+            "name": "thumbnail",
+            "image": "example/thumbnail",
+            "resources": {
+              "requests": {
+                "cpu": "1000m",
+                "memory": "1024Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "backfill",
+        "annotations": {
+          "edgepilot.dev/max-ms": "150"
+        }
+      },
+      "spec": {
+        "priority": 0,
+        "containers": [
+          {
+            "name": "backfill",
+            "image": "example/backfill",
+            "resources": {
+              "requests": {
+                "cpu": "2000m",
+                "memory": "2048Mi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Pod",
+      "metadata": {
+        "name": "archive",
+        "annotations": {
+          "edgepilot.dev/max-ms": "180"
+        }
+      },
+      "spec": {
+        "priority": 0,
+        "containers": [
+          {
+            "name": "archive",
+            "image": "example/archive",
+            "resources": {
+              "requests": {
+                "cpu": "1000m",
+                "memory": "2048Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

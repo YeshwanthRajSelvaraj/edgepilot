@@ -1,0 +1,15 @@
+goos: windows
+goarch: amd64
+pkg: github.com/YeshwanthRajSelvaraj/edgepilot/planner
+cpu: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+BenchmarkBatch/10nodes-8         	     541	   2342553 ns/op	  519375 B/op	    1911 allocs/op
+BenchmarkBatch/10nodes-8         	     552	   2072295 ns/op	  519363 B/op	    1911 allocs/op
+BenchmarkBatch/10nodes-8         	     640	   1835472 ns/op	  519355 B/op	    1911 allocs/op
+BenchmarkBatch/100nodes-8        	     199	   6089502 ns/op	  557785 B/op	    2045 allocs/op
+BenchmarkBatch/100nodes-8        	     129	   8351970 ns/op	  557785 B/op	    2045 allocs/op
+BenchmarkBatch/100nodes-8        	     268	   4096433 ns/op	  557784 B/op	    2045 allocs/op
+BenchmarkBatch/500nodes-8        	      66	  18312476 ns/op	  627771 B/op	    2051 allocs/op
+BenchmarkBatch/500nodes-8        	      92	  12704193 ns/op	  627771 B/op	    2051 allocs/op
+BenchmarkBatch/500nodes-8        	      73	  18634308 ns/op	  627772 B/op	    2051 allocs/op
+PASS
+ok  	github.com/YeshwanthRajSelvaraj/edgepilot/planner	12.346s

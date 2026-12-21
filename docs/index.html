@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>EdgePilot | Placement planner</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --accent: #2455b6;
+      margin: 0;
+      background: #f5f6fa;
+      color: #172137;
+      font: 16px/1.5 system-ui;
+    }
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 4% 38px;
+    }
+    nav,
+    footer,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      padding: 22px 0;
+      border-bottom: 1px solid #d2d9e4;
+    }
+    nav b {
+      font-size: 21px;
+      letter-spacing: -0.6px;
+    }
+    nav b:before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      background: var(--accent);
+      margin-right: 9px;
+      transform: rotate(25deg);
+    }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    nav a {
+      text-decoration: none;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      letter-spacing: -2px;
+      line-height: 1.1;
+      margin: 9px 0 14px;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.4px;
+      margin: 0 0 14px;
+    }
+    p,
+    footer,
+    small,
+    label {
+      color: #505f75;
+    }
+    p {
+      max-width: 760px;
+      margin: 0 0 24px;
+    }
+    small,
+    footer,
+    label {
+      font-size: 14px;
+    }
+    header {
+      padding-top: 35px;
+    }
+    header strong {
+      color: var(--accent);
+      font: 700 13px monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    section,
+    article {
+      background: white;
+      border: 1px solid #dce2ed;
+      border-radius: 16px;
+      padding: 22px;
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0;
+    }
+    button,
+    select,
+    input {
+      accent-color: var(--accent);
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      border: 1px solid #c5cfdf;
+      background: white;
+      border-radius: 8px;
+      padding: 9px 15px;
+      cursor: pointer;
+      color: inherit;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 16px 0;
+    }
+    output {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    footer {
+      margin-top: 25px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+      text-align: left;
+    }
+    td,
+    th {
+      padding: 10px 4px;
+      border-bottom: 1px solid #e4e9f1;
+    }
+    th {
+      color: #586881;
+    }
+    .metrics {
+      display: flex;
+      gap: 15px;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      border-radius: 15px;
+      background: #16223b;
+      padding: 18px;
+      color: white;
+    }
+    .metrics span {
+      font-size: 14px;
+      color: #c5d2e7;
+    }
+    .metrics b {
+      display: block;
+      font-size: 28px;
+      letter-spacing: -1px;
+      color: white;
+    }
+    .note {
+      font-size: 14px;
+      background: #e8edf6;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    #nodes > div {
+      margin: 16px 0;
+    }
+    progress {
+      display: block;
+      width: 100%;
+      accent-color: var(--accent);
+      height: 13px;
+      margin: 6px 0;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #dfe6ee;
+      margin: 20px 0;
+    }
+    .pending {
+      color: #ac4404;
+      font-weight: bold;
+    }
+    .note {
+      margin-top: 18px;
+    }
+    @media (max-width: 740px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      section,
+      article {
+        padding: 15px;
+      }
+      .metrics b {
+        font-size: 22px;
+      }
+      .metrics {
+        gap: 10px;
+        padding: 14px;
+      }
+      td,
+      th {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <nav>
+      <b>EdgePilot</b
+      ><a href="https://github.com/YeshwanthRajSelvaraj/edgepilot"
+        >Source &amp; benchmarks &#8599;</a
+      >
+    </nav>
+    <header>
+      <strong>Placement planner</strong>
+      <h1>Which jobs belong at the edge?</h1>
+      <p>
+        Balance response time and compute cost for eight workloads. Take the
+        edge node offline to see which latency budgets the remaining nodes
+        cannot meet.
+      </p>
+    </header>
+    <div class="metrics">
+      <span>Jobs placed<b id="placed">...</b></span
+      ><span>Modeled hourly cost<b id="cost">...</b></span
+      ><span>Mean assigned RTT<b id="rtt">...</b></span>
+    </div>
+    <div class="grid">
+      <section>
+        <h2>Scheduling policy</h2>
+        <div class="bar">
+          <label for="weight">Cost weight</label><output id="pos">50%</output>
+        </div>
+        <input id="weight" type="range" value="50" disabled />
+        <div class="bar">
+          <button id="fast">Low latency</button
+          ><button id="cheap">Low cost</button>
+        </div>
+        <hr />
+        <h2>Available nodes</h2>
+        <div id="nodes"></div>
+      </section>
+      <section>
+        <h2>Placement decisions</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Node</th>
+              <th>RTT / limit</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="note" id="why">Loading the Go planner...</div>
+      </section>
+    </div>
+    <small
+      >Illustrative rates and round-trip times. Pending jobs cost zero in this
+      model. Compare cost only at matching placement counts.</small
+    >
+    <footer>
+      <a href="https://github.com/YeshwanthRajSelvaraj"
+        >Yeshwanth Raj Selvaraj</a
+      ><span>EdgePilot &middot; Interactive lab</span>
+    </footer>
+  </main>
+  <script src="wasm_exec.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    async function init() {
+      const go = new Go(),
+        input = await (await fetch("input.json")).json();
+      const { instance } = await WebAssembly.instantiate(
+        await (await fetch("plan.wasm")).arrayBuffer(),
+        go.importObject,
+      );
+      go.run(instance);
+      const slider = $("#weight");
+      slider.disabled = false;
+      for (const n of input.Nodes) {
+        const row = document.createElement("div");
+        row.innerHTML =
+          '<label><input type="checkbox" checked id="' +
+          n.Name +
+          '"> ' +
+          n.Name +
+          " / " +
+          n.RTT +
+          " ms / $" +
+          (n.Rate / 1000).toFixed(3) +
+          ' per core-h</label><progress max="' +
+          n.CPU +
+          '"></progress><small></small>';
+        $("#nodes").append(row);
+        row.querySelector("input").onchange = draw;
+      }
+      function draw() {
+        const nodes = input.Nodes.filter((n) => $("#" + n.Name).checked);
+        const p = JSON.parse(
+          planBatch(
+            JSON.stringify({
+              ...input,
+              Nodes: nodes,
+              CostWeight: +slider.value,
+            }),
+          ),
+        );
+        $("#pos").textContent = slider.value + "%";
+        $("#placed").textContent = p.Placed + " / " + input.Jobs.length;
+        $("#cost").textContent = "$" + (p.MicroDollars / 1e6).toFixed(4);
+        $("#rtt").textContent = p.Placed
+          ? (p.Assignments.reduce((s, a) => s + a.RTT, 0) / p.Placed).toFixed(
+              1,
+            ) + " ms"
+          : "No jobs";
+        input.Nodes.forEach((n, i) => {
+          const el = $("#nodes").children[i],
+            r = p.Remaining.find((x) => x.Name === n.Name);
+          el.querySelector("progress").value = r ? n.CPU - r.CPU : 0;
+          el.querySelector("small").textContent = r
+            ? n.CPU -
+              r.CPU +
+              " / " +
+              n.CPU +
+              " mCPU used, " +
+              r.Memory +
+              " MiB free"
+            : "Offline";
+        });
+        $("tbody").innerHTML = p.Assignments.map((a) => {
+          const j = input.Jobs.find((x) => x.Name === a.Job);
+          return (
+            "<tr><td>" +
+            a.Job.split("/").pop() +
+            '</td><td class="' +
+            (a.Node ? "" : "pending") +
+            '">' +
+            (a.Node || "Pending") +
+            "</td><td>" +
+            (a.Node ? a.RTT : "-") +
+            " / " +
+            j.MaxRTT +
+            " ms</td></tr>"
+          );
+        }).join("");
+        const pending = p.Assignments.find((a) => !a.Node);
+        $("#why").textContent = !nodes.length
+          ? "All nodes are offline."
+          : pending
+            ? pending.Job.split("/").pop() +
+              " is pending. Rejections by first failed check: " +
+              Object.entries(pending.Rejected)
+                .map(([r, n]) => r + " (" + n + ")")
+                .join(", ")
+            : "All workloads meet their latency and capacity constraints.";
+      }
+      slider.oninput = draw;
+      $("#fast").onclick = () => {
+        slider.value = 0;
+        draw();
+      };
+      $("#cheap").onclick = () => {
+        slider.value = 100;
+        draw();
+      };
+      draw();
+    }
+    init().catch(
+      () =>
+        ($("#why").textContent =
+          "Unable to load the planner. Refresh to retry."),
+    );
+  </script>
+</html>

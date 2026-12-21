@@ -1,0 +1,101 @@
+{
+  "Nodes": [
+    {
+      "Name": "edge",
+      "Labels": {
+        "tier": "edge"
+      },
+      "CPU": 3000,
+      "Memory": 4096,
+      "RTT": 8,
+      "Rate": 95
+    },
+    {
+      "Name": "metro",
+      "Labels": {
+        "tier": "metro"
+      },
+      "CPU": 4000,
+      "Memory": 8192,
+      "RTT": 26,
+      "Rate": 45
+    },
+    {
+      "Name": "cloud",
+      "Labels": {
+        "tier": "cloud"
+      },
+      "CPU": 8000,
+      "Memory": 16384,
+      "RTT": 68,
+      "Rate": 15
+    }
+  ],
+  "Jobs": [
+    {
+      "Name": "default/checkout",
+      "CPU": 750,
+      "Memory": 512,
+      "Priority": 3,
+      "MaxRTT": 12,
+      "Selector": {}
+    },
+    {
+      "Name": "default/sensor",
+      "CPU": 500,
+      "Memory": 512,
+      "Priority": 3,
+      "MaxRTT": 15,
+      "Selector": {}
+    },
+    {
+      "Name": "default/ranking",
+      "CPU": 1000,
+      "Memory": 2048,
+      "Priority": 2,
+      "MaxRTT": 32,
+      "Selector": {}
+    },
+    {
+      "Name": "default/gateway",
+      "CPU": 750,
+      "Memory": 1024,
+      "Priority": 2,
+      "MaxRTT": 35,
+      "Selector": {}
+    },
+    {
+      "Name": "default/worker",
+      "CPU": 1000,
+      "Memory": 1024,
+      "Priority": 1,
+      "MaxRTT": 90,
+      "Selector": {}
+    },
+    {
+      "Name": "default/thumbnail",
+      "CPU": 1000,
+      "Memory": 1024,
+      "Priority": 1,
+      "MaxRTT": 105,
+      "Selector": {}
+    },
+    {
+      "Name": "default/backfill",
+      "CPU": 2000,
+      "Memory": 2048,
+      "Priority": 0,
+      "MaxRTT": 150,
+      "Selector": {}
+    },
+    {
+      "Name": "default/archive",
+      "CPU": 1000,
+      "Memory": 2048,
+      "Priority": 0,
+      "MaxRTT": 180,
+      "Selector": {}
+    }
+  ],
+  "CostWeight": 50
+}

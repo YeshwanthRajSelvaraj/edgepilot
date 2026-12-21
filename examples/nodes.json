@@ -1,0 +1,81 @@
+{
+  "apiVersion": "v1",
+  "kind": "NodeList",
+  "items": [
+    {
+      "kind": "Node",
+      "metadata": {
+        "name": "edge",
+        "annotations": {
+          "edgepilot.dev/rtt-ms": "8",
+          "edgepilot.dev/rate": "95"
+        },
+        "labels": {
+          "tier": "edge"
+        }
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "3000m",
+          "memory": "4096Mi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Node",
+      "metadata": {
+        "name": "metro",
+        "annotations": {
+          "edgepilot.dev/rtt-ms": "26",
+          "edgepilot.dev/rate": "45"
+        },
+        "labels": {
+          "tier": "metro"
+        }
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "4000m",
+          "memory": "8192Mi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Node",
+      "metadata": {
+        "name": "cloud",
+        "annotations": {
+          "edgepilot.dev/rtt-ms": "68",
+          "edgepilot.dev/rate": "15"
+        },
+        "labels": {
+          "tier": "cloud"
+        }
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "8000m",
+          "memory": "16384Mi"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ]
+      }
+    }
+  ]
+}
