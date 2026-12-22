@@ -6,6 +6,18 @@ An offline planner for answering a deployment question: which workloads still me
 
 **Experiment:** Keep all three sample nodes online and switch from low latency to low cost. Both policies place eight jobs. Modeled hourly CPU cost falls from $0.4800 to $0.2725. Disable the edge node and inspect the jobs left pending. Prices and network delays are illustrative inputs.
 
+## Preview from a fresh clone
+
+Use Git and Python 3.8+ for this local preview. Substitute `python3` or `py` if needed.
+
+```sh
+git clone https://github.com/YeshwanthRajSelvaraj/edgepilot.git
+cd edgepilot
+python -m http.server 8791 --bind 127.0.0.1 --directory docs
+```
+
+Open [localhost:8791](http://127.0.0.1:8791/). Disable the edge node and check which workloads become pending. The included `plan.wasm` runs the Go planner over `input.json` with no cluster access. Stop the preview with Ctrl+C.
+
 ## Architecture
 
 ```mermaid
