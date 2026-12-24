@@ -85,3 +85,7 @@ See the [benchmark fixture](planner/planner_test.go) and [raw output](bench.txt)
 ## Limits
 
 This is a read-only what-if tool. It never binds pods, reads a kubeconfig or contacts a cluster. It models a subset of Kubernetes scheduling, skips tainted nodes and rejects several unsupported constraints such as affinity and init containers. It does not model storage topology, preemption, live contention or all admission rules. Greedy decisions can leave a later job pending even when another arrangement would fit. Review placements before using them to inform operational decisions.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
